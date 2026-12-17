@@ -4,17 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>House of Adams — Indie Game Studio</title>
-  <link rel="icon" type="image/png" href="logo.png">
+  <!-- Favicon with dark mode support -->
+  <link rel="icon" type="image/png" href="logo.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="logo-darkmode.png" media="(prefers-color-scheme: dark)">
   <style>
     :root {
       --bg: #ffffff;
       --surface: #fcfbfb;
+      --header-bg-start: rgba(255, 255, 255, 0.96);
+      --header-bg-end: rgba(255, 255, 255, 0.88);
       --text: #1c1917;
       --muted: #645d5a;
       --red: #b91c1c;
       --red-dark: #881313;
       --red-soft: rgba(185, 28, 28, 0.06);
       --border: #e8e2e0;
+      --card-shadow: rgba(28, 25, 23, 0.04);
+    }
+
+    /* Dark mode theme variables */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12100f;
+        --surface: #1c1917;
+        --header-bg-start: rgba(18, 16, 15, 0.96);
+        --header-bg-end: rgba(18, 16, 15, 0.88);
+        --text: #f5f3f2;
+        --muted: #a8a29e;
+        --red: #dc2626;
+        --red-dark: #ef4444;
+        --red-soft: rgba(220, 38, 38, 0.08);
+        --border: #2e2927;
+        --card-shadow: rgba(0, 0, 0, 0.35);
+      }
     }
 
     * {
@@ -50,7 +72,7 @@
     header {
       text-align: center;
       padding: 4.5rem 1.5rem 3rem;
-      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 100%);
+      background: linear-gradient(180deg, var(--header-bg-start) 0%, var(--header-bg-end) 100%);
       border-bottom: 1px solid var(--border);
     }
 
@@ -126,7 +148,7 @@
       border-top: 4px solid var(--red);
       border-radius: 6px;
       padding: 2rem 2rem;
-      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.04);
+      box-shadow: 0 8px 24px var(--card-shadow);
       margin-bottom: 1.75rem;
     }
 
@@ -142,7 +164,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--red);
-      background: rgba(185, 28, 28, 0.08);
+      background: rgba(185, 28, 28, 0.12);
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       margin-bottom: 0.9rem;
@@ -231,7 +253,11 @@
   <div class="top-bar"></div>
 
   <header>
-    <img src="logo.png" alt="House of Adams Logo" class="studio-logo">
+    <!-- Automatically swaps to logo-darkmode.png when system dark mode is enabled -->
+    <picture>
+      <source srcset="logo-darkmode.png" media="(prefers-color-scheme: dark)">
+      <img src="logo.png" alt="House of Adams Logo" class="studio-logo">
+    </picture>
     <p class="bismillah">Indie Game Studio</p>
     <h1>House of Adams</h1>
     <p class="tagline">
