@@ -94,7 +94,7 @@
   </main>
 
   <script>
-    const SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuB3cPBGIRQE5pHebtruQPQZu2fLD6BfuvtX3q2aDrrrVAMtImknmFq_nvSnl6bHpo/exec';
     const form = document.getElementById('vipForm');
     const emailInput = document.getElementById('email');
     const btn = document.getElementById('submitBtn');
